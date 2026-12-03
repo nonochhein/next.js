@@ -1,0 +1,20 @@
+name: SonarQube
+on:
+  push:
+    branches:
+      - canary
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Build and analyze
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build and analyze
+        uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
